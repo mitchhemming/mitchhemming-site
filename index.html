@@ -188,10 +188,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </ul></div>
 </div>
 
-<form id="wl-form" data-form="10146119" novalidate class="stack-sm" style="background: #ffffff; border-radius: 20px; padding: clamp(20px, 4vw, 28px); display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<form id="wl-form" data-form="10146119" novalidate class="stack-sm" style="background: #ffffff; border-radius: 20px; padding: clamp(20px, 4vw, 28px); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; text-align: center">
 <p style="flex: 1 1 100%; margin: 0 0 4px; font-weight: 700"><span style="display: block; font-family: Gabarito, sans-serif; font-weight: 800; font-size: 20px; color: #14213D">The first intake opens soon.</span><span style="display: block; font-weight: 500; color: #475069">Waitlist members get first access, exclusive bonuses &amp; the founding price.</span></p>
 <label for="wl" style="position: absolute; left: -9999px">Email address</label>
-<input id="wl" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="Your email" style="flex: 1 1 240px; min-height: 54px; padding: 0 20px; border-radius: 999px; border: 1px solid #CFC7B9; background: #ffffff; font-family: Figtree, sans-serif; font-size: 16px; color: #14213D">
+<input id="wl" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="Your email" style="flex: 0 1 300px; min-width: 0; text-align: left; min-height: 54px; padding: 0 20px; border-radius: 999px; border: 1px solid #CFC7B9; background: #ffffff; font-family: Figtree, sans-serif; font-size: 16px; color: #14213D">
 <button type="submit" class="btn btn-primary" style="min-height: 54px; padding: 0 28px; border-radius: 999px; border: none; background: #C9431C; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">Save my spot</button>
 <p id="wl-msg" class="msg" aria-live="polite" style="flex: 1 1 100%; margin: 0; font-size: 15px; font-weight: 600; color: #C9431C"></p>
 </form>
@@ -365,7 +365,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </div>
 <form id="c-lab" novalidate hidden style="margin-top: 18px; display: grid; gap: 12px">
 <p style="margin: 0; font-size: 15px; color: #475069">Get first access, the founding price and exclusive bonuses when the next intake opens.</p>
-<div><label for="c-wl" style="display: block; margin: 0 0 6px; font-weight: 700; font-size: 15px">Email</label><input id="c-wl" name="email" type="email" autocomplete="email" placeholder="you@business.com" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; border: 1px solid #E2D8C6; border-radius: 12px; background: #FBF6EE; font: inherit; font-size: 16px; color: #14213D"></div>
+<div style="max-width: 360px"><label for="c-wl" style="display: block; margin: 0 0 6px; font-weight: 700; font-size: 15px">Email</label><input id="c-wl" name="email" type="email" autocomplete="email" placeholder="you@business.com" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; border: 1px solid #E2D8C6; border-radius: 12px; background: #FBF6EE; font: inherit; font-size: 16px; color: #14213D"></div>
 <div><button type="submit" style="min-height: 52px; padding: 0 28px; border: none; border-radius: 999px; background: #C9431C; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">Save my spot</button></div>
 <p class="c-msg" aria-live="polite" style="margin: 0; font-size: 15px; font-weight: 600; color: #C9431C"></p>
 </form>
@@ -471,7 +471,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       if(!RX.test(email)){msg.textContent='Enter a valid email.';return;}
       btn.disabled=true;msg.textContent='One sec...';
       fetch('https://app.kit.com/forms/10146119/subscriptions',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email_address:email})})
-      .then(function(r){if(!r.ok)throw 0;fl.email.disabled=true;btn.textContent="You're on the list";msg.style.color='#14213D';msg.textContent='Check your inbox to confirm.';})
+      .then(function(r){if(!r.ok)throw 0;fl.email.disabled=true;btn.textContent="You're on the list";msg.style.color='#14213D';msg.textContent='I'll email you when the first intake opens.';})
       .catch(function(){msg.textContent='Something went wrong. Try again.';btn.disabled=false;});
     });
     fw.addEventListener('submit',function(e){
@@ -508,7 +508,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     fetch('https://app.kit.com/forms/'+wf.dataset.form+'/subscriptions',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email_address:email})})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
     .then(function(x){
-      if(x.ok){wf.email_address.disabled=true;btn.textContent="You're on the list";wm.style.color='#14213D';wm.textContent='Check your inbox to confirm.';}
+      if(x.ok){wf.email_address.disabled=true;btn.textContent="You're on the list";wm.style.color='#14213D';wm.textContent='I'll email you when the first intake opens.';}
       else{wm.textContent=(x.j&&x.j.errors&&x.j.errors[0])||'Something went wrong. Try again.';btn.disabled=false;}
     }).catch(function(){wm.textContent='Something went wrong. Try again.';btn.disabled=false;});
   });
