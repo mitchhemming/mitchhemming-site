@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /content-made-simple
 Disallow: /api/
+
+Sitemap: https://mitchhemming.com/sitemap.xml
