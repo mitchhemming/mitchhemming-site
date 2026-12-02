@@ -545,7 +545,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       if(!d.name||!d.business||!d.message){msg.textContent='Please fill in your name, business and what you need.';return;}
       if(!RX.test(d.email)){msg.textContent='Enter a valid email.';return;}
       btn.disabled=true;msg.textContent='Sending...';
-      fetch('https://formsubmit.co/ajax/072ec12d5cb5b89841ad46ea09253674',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+      fetch('https://formsubmit.co/ajax/mitch@mhemming.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
         _subject:'AI built for you enquiry: '+d.business+' ('+d.name+')',_replyto:d.email,_template:'table',_captcha:'false',_honey:d.hp,
         'Name':d.name,'Email':d.email,'Business':d.business,'Website / IG':d.link||'Not given','Needs help with':d.services.join(', ')||'Not given',"What's taking up too much time":d.message})})
       .then(function(r){return r.json();})
@@ -591,7 +591,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     if(!d.name||!d.business||!d.message){em.textContent='Please fill in your name, business and what you need.';return;}
     if(!EMAIL.test(d.email)){em.textContent='Enter a valid email.';return;}
     var btn=ef.querySelector('button[type=submit]');btn.disabled=true;em.textContent='Sending...';
-    fetch('https://formsubmit.co/ajax/072ec12d5cb5b89841ad46ea09253674',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+    fetch('https://formsubmit.co/ajax/mitch@mhemming.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
       _subject:'Work with me enquiry: '+d.business+' ('+d.name+')',_replyto:d.email,_template:'table',_captcha:'false',_honey:d.company_site,
       'Name':d.name,'Email':d.email,'Business':d.business,'Website / IG':d.link||'Not given','Needs help with':d.services.join(', ')||'Not given',"What's taking up too much time":d.message})})
     .then(function(r){return r.json();})
