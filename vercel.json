@@ -78,6 +78,16 @@
       ],
       "destination": "https://mitchhemming.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/links",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
