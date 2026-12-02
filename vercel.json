@@ -117,6 +117,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/email/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }
