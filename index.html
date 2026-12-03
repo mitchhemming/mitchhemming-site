@@ -79,6 +79,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media (max-width:700px){.br-desk{display:none}}
 .steps4{grid-template-columns:repeat(4,1fr)}.steps3{grid-template-columns:repeat(3,1fr)}@media (max-width:820px){.steps3{grid-template-columns:1fr}}@media (max-width:820px){.steps4{grid-template-columns:repeat(2,1fr)}.steps4 li{padding:16px !important}.steps4 h3{font-size:17px !important}}.work-head{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,48px);align-items:center}@media (max-width:900px){.work-head{grid-template-columns:1fr}.work-diagram{max-width:380px}}.c2c-intro{display:grid;grid-template-columns:1.15fr 0.85fr;gap:clamp(24px,4vw,48px);align-items:center;margin-bottom:clamp(36px,5vw,52px)}.c2c-stickers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:clamp(28px,4vw,40px)}.c2c-tag{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;background:#fff;border:2px solid #14213D;border-radius:16px;box-shadow:3px 3px 0 #14213D;font-size:15px;line-height:1.35;color:#475069;transform:rotate(var(--r,0))}.c2c-tag strong{color:#14213D;font-size:16px}.c2c-tag svg{flex:0 0 auto;margin-top:2px}.c2c-road{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}.c2c-road::before{content:'';position:absolute;left:4%;right:4%;top:50%;border-top:3px dashed #C9431C;opacity:.45;z-index:0}.c2c-road li{position:relative;z-index:1;background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 0 rgba(20,33,61,.08);transform:rotate(var(--r,0))}.c2c-road h4{margin:10px 0 6px;font-family:Gabarito,sans-serif;font-weight:700;font-size:20px;line-height:1.25;color:#14213D}.c2c-road p{margin:0;font-size:15px;line-height:1.5;color:#475069}.c2c-wk{display:inline-block;font-family:Caveat,cursive;font-weight:700;font-size:26px;line-height:1;color:#C9431C;margin-bottom:8px}.c2c-road svg{display:block}.c2c-notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:clamp(56px,7vw,72px)}.c2c-note{position:relative;padding:30px 26px 24px;border-radius:6px;border:2px solid #14213D;box-shadow:4px 4px 0 #14213D;transform:rotate(var(--r,0))}.c2c-note ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:#14213D;font-size:16px}.c2c-note li{display:flex;gap:10px;align-items:baseline}.c2c-note li>span:first-child{font-weight:800}.c2c-tape{position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(20,33,61,.18);transform:rotate(-3deg)}@media (max-width:900px){.c2c-intro{grid-template-columns:1fr}.c2c-intro figure{max-width:360px;margin:0 auto}.c2c-stickers{grid-template-columns:1fr 1fr}.c2c-road{grid-template-columns:1fr 1fr}.c2c-road::before{display:none}}@media (max-width:600px){.c2c-stickers{grid-template-columns:1fr}.c2c-road{grid-template-columns:1fr}.c2c-notes{grid-template-columns:1fr}.c2c-nudge{position:static !important;display:block;text-align:center;margin:0 0 10px !important;white-space:normal !important}.c2c-sticker{font-size:12px !important;white-space:nowrap}.c2c-doodle{display:none}}.hero-jump{display:inline-block;padding:10px 4px}@media (max-width:480px){.pick{padding:10px 8px;font-size:14px}.wl-row button{padding:0 18px !important;font-size:15px !important}}@media (max-width:340px){.wl-row{flex-wrap:wrap !important}.wl-row input{flex-basis:100% !important}}.chat-btn{transition:transform .15s,box-shadow .15s}.chat-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #14213D !important}@media (max-width:600px){.work-diagram{display:none}}@media (prefers-reduced-motion:reduce){.c2c-tag,.c2c-road li,.c2c-note{transform:none}}</style>
 
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 <div style="background: #ffffff; color: #14213D; font-family: Figtree, sans-serif; font-size: clamp(17px, 1.6vw, 18px); line-height: 1.65; overflow-wrap: break-word">
@@ -536,7 +539,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       if(!RX.test(email)){msg.textContent='Enter a valid email.';return;}
       btn.disabled=true;msg.textContent='One sec...';
       fetch('https://app.kit.com/forms/10146119/subscriptions',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email_address:email})})
-      .then(function(r){if(!r.ok)throw 0;fl.email.disabled=true;btn.textContent="You're on the list";msg.style.color='#14213D';msg.textContent="I'll email you when the first intake opens.";})
+      .then(function(r){if(!r.ok)throw 0;fl.email.disabled=true;window.va&&va('event',{name:'Waitlist signup',location:'Chat'});btn.textContent="You're on the list";msg.style.color='#14213D';msg.textContent="I'll email you when the first intake opens.";})
       .catch(function(){msg.textContent='Something went wrong. Try again.';btn.disabled=false;});
     });
     fw.addEventListener('submit',function(e){
@@ -549,7 +552,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         _subject:'AI built for you enquiry: '+d.business+' ('+d.name+')',_replyto:d.email,_template:'table',_captcha:'false',_honey:d.hp,
         'Name':d.name,'Email':d.email,'Business':d.business,'Website / IG':d.link||'Not given','Needs help with':d.services.join(', ')||'Not given',"What's taking up too much time":d.message})})
       .then(function(r){return r.json();})
-      .then(function(j){if(String(j.success)!=='true')throw 0;btn.textContent='Sent';msg.style.color='#14213D';msg.textContent="Thanks, I've got it. I'll be in touch soon.";[].forEach.call(fw.elements,function(el){el.disabled=true;});})
+      .then(function(j){if(String(j.success)!=='true')throw 0;window.va&&va('event',{name:'Enquiry sent',location:'Chat'});btn.textContent='Sent';msg.style.color='#14213D';msg.textContent="Thanks, I've got it. I'll be in touch soon.";[].forEach.call(fw.elements,function(el){el.disabled=true;});})
       .catch(function(){msg.textContent='Something went wrong. Try again, or DM me on Instagram.';btn.disabled=false;});
     });
   })();
@@ -573,7 +576,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     fetch('https://app.kit.com/forms/'+wf.dataset.form+'/subscriptions',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email_address:email})})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
     .then(function(x){
-      if(x.ok){wf.email_address.disabled=true;btn.textContent="You're on the list";wm.style.color='#14213D';wm.textContent="I'll email you when the first intake opens.";}
+      if(x.ok){window.va&&va('event',{name:'Waitlist signup',location:'Waitlist section'});wf.email_address.disabled=true;btn.textContent="You're on the list";wm.style.color='#14213D';wm.textContent="I'll email you when the first intake opens.";}
       else{wm.textContent=(x.j&&x.j.errors&&x.j.errors[0])||'Something went wrong. Try again.';btn.disabled=false;}
     }).catch(function(){wm.textContent='Something went wrong. Try again.';btn.disabled=false;});
   });
@@ -595,10 +598,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       _subject:'Work with me enquiry: '+d.business+' ('+d.name+')',_replyto:d.email,_template:'table',_captcha:'false',_honey:d.company_site,
       'Name':d.name,'Email':d.email,'Business':d.business,'Website / IG':d.link||'Not given','Needs help with':d.services.join(', ')||'Not given',"What's taking up too much time":d.message})})
     .then(function(r){return r.json();})
-    .then(function(j){if(String(j.success)==='true'){ef.hidden=true;et.parentNode.hidden=true;done.hidden=false;}else{throw 0;}})
+    .then(function(j){if(String(j.success)==='true'){window.va&&va('event',{name:'Enquiry sent',location:'Work section'});ef.hidden=true;et.parentNode.hidden=true;done.hidden=false;}else{throw 0;}})
     .catch(function(){em.textContent='Something went wrong. Try again, or DM me on Instagram.';btn.disabled=false;});
   });
 })();
 </script>
+<script src="/track.js" defer></script>
 </body>
 </html>
